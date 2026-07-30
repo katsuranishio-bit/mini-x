@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+
+# 環境変数（絶対にコミットしない）
+.env
+.env.*
+!.env.example
+*.local
+
+# エディタ/ツール設定
+.claude

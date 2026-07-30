@@ -245,6 +245,7 @@ async function loadProfile() {
     .eq('id', session.user.id)
     .maybeSingle()
   profile = data
+  return profile
 }
 
 async function render() {
@@ -255,7 +256,13 @@ async function render() {
     renderAuth()
     return
   }
-  await loadProfile()
+  // セッションは残っているがユーザーが消えている等の壊れた状態ならログイン画面に戻す
+  if (!(await loadProfile())) {
+    await supabase.auth.signOut()
+    session = null
+    renderAuth()
+    return
+  }
   renderTimeline()
   subscribeRealtime()
   await loadPosts()

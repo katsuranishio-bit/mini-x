@@ -37,12 +37,17 @@ RLS（Row Level Security）ポリシーで行っています。`service_role` �
 
 ## デプロイ
 
-`main` に push すると GitHub Actions が `npm run build` して GitHub Pages に公開します。
-ビルド時の環境変数は GitHub リポジトリの **Settings → Secrets and variables → Actions** に
-登録した Secrets から注入されます（コードには含まれません）。
+```bash
+npm run deploy
+```
 
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_PUBLISHABLE_KEY`
+ローカルの `.env.local` の値を使ってビルドし、`dist` を `gh-pages` ブランチに push します。
+GitHub Pages は `gh-pages` ブランチを公開しているので、これだけで反映されます。
+
+公開URL: https://katsuranishio-bit.github.io/mini-x/
+
+`.env.local` そのものは `main` にも `gh-pages` にも含まれません。ビルド成果物に
+含まれるのは publishable key のみで、これは公開前提の鍵です。
 
 ## データベース
 
